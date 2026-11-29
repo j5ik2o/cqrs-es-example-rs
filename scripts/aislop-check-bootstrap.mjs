@@ -10,10 +10,13 @@
  *   node scripts/aislop-check-bootstrap.mjs test    正本のテストを実行する
  *
  * 版の固定は、隣の scripts/aislop-check-pin.json で行う。
- *   { "ref": "aislop-check-v1",
- *     "files": { "check-aislop.mjs": "<sha256>", "check-aislop.test.mjs": "<sha256>" } }
- * ref は j5ik2o/ci のタグ（またはコミット）で、files はその ref における
- * aislop/ 配下のファイルの SHA-256 である。取り寄せたファイルは、必ず
+ *   { "ref": "aislop-check-v8",
+ *     "files": { "bootstrap.mjs": "<sha256>", "check-aislop.mjs": "<sha256>",
+ *                "check-aislop.test.mjs": "<sha256>" } }
+ * ref は j5ik2o/ci のタグ（aislop-check-v6 以上）で、files はその ref における
+ * aislop/ 配下の3つのファイルの SHA-256 である。bootstrap.mjs の値はこの写しは
+ * 読まず、j5ik2o/ci の actions/aislop-bootstrap-verify が CI で照らす（issue #52）。
+ * check-aislop.mjs と check-aislop.test.mjs は、取り寄せたファイルを必ず
  * このハッシュと照合してから使う。ハッシュが合わなければ落とす。
  * 取り寄せたファイルは、利用者ごとのキャッシュ（既定では
  * ~/.cache/aislop-check/<ref>/、XDG_CACHE_HOME があればその配下）へ置き、
@@ -137,7 +140,12 @@ export function cacheRootDir(env = process.env) {
   if (env.XDG_CACHE_HOME) {
     return path.resolve(env.XDG_CACHE_HOME, "aislop-check");
   }
-  const home = homedir();
+  let home = "";
+  try {
+    home = homedir();
+  } catch {
+    home = "";
+  }
   if (home) return path.join(home, ".cache", "aislop-check");
   return path.join(tmpdir(), "aislop-check");
 }
