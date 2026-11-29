@@ -6,6 +6,6 @@
     "test:aislop": "node scripts/aislop-check-bootstrap.mjs test"
   },
   "devDependencies": {
-    "aislop": "0.20.1"
+    "aislop": "0.22.2"
   }
 }

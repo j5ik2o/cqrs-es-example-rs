@@ -538,6 +538,17 @@
           "message": "Possible Database connection string with credentials detected in source code"
         }
       ]
+    },
+    {
+      "reason": "scripts/aislop-check-bootstrap.mjs は j5ik2o/ci の aislop-check-v6 の aislop/bootstrap.mjs の写しで、ピンの SHA-256 で中身を固定している。ここでは分けられないため、理由付きで受け入れる。解消は https://github.com/j5ik2o/takt-dash/issues/476 で追跡し、issue が閉じたらこのエントリを削除する。",
+      "findings": [
+        {
+          "engine": "code-quality",
+          "rule": "complexity/file-too-large",
+          "file": "scripts/aislop-check-bootstrap.mjs",
+          "message": "File too large (limit: 400, flagged above 441 lines)"
+        }
+      ]
     }
   ]
 }
