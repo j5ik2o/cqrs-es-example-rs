@@ -1,0 +1,3 @@
+server: '{{ env "ECR_DOCKER_SERVER" | default .Values.ecrCred.server }}'
+username: AWS
+password: '{{ env "ECR_DOCKER_PASSWORD" | default .Values.ecrCred.password }}'

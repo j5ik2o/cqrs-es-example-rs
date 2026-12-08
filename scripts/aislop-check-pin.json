@@ -1,8 +1,8 @@
 {
-  "ref": "aislop-check-v8",
+  "ref": "aislop-check-v12",
   "files": {
-    "bootstrap.mjs": "3b9687a00459eb4ee84148eb76350e1e9ddcefe82b734337ee469194d427f57d",
-    "check-aislop.mjs": "e4d261ba7970e07f2e8c4c5f91bd8ed9d4b7762d5f21f15a0fed72fb92fe4437",
-    "check-aislop.test.mjs": "0af09dbe52df884a005cf1dc4fe334d626e4b36e9b184a18e5914d07c8ab6b22"
+    "bootstrap.mjs": "04188dfc7f00c93c2938bba3d3a036ddbb4f16a85b2015dea236b1ab035c7e35",
+    "check-aislop.mjs": "a577a582a962c804e920cffce7ce41fd1ed6ca7627e34715b37c3c103d44a1c9",
+    "check-aislop.test.mjs": "84456200dc2eb37340505d11f60932b92d6bfaa823de63bcaa4039e81c51de1b"
   }
 }
