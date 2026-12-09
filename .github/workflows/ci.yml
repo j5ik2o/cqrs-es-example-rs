@@ -71,6 +71,8 @@ jobs:
           toolchain: nightly
           components: rustfmt, clippy
       - run: cargo +nightly fmt -- --check
+      - name: Test workflow trigger contracts
+        run: node --test .github/scripts/*.test.mjs
   test-infrastructure:
     runs-on: ubuntu-latest
     needs: lint
